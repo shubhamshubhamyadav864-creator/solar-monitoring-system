@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Monitoring System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/monitoring.css">
+    <link rel="stylesheet" href="css/analytics.css">
+    <link rel="stylesheet" href="css/history.css">
+    <link rel="stylesheet" href="css/alerts.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="solar-icon">
+                <div class="sun-rays"></div>
+                <div class="sun-core"></div>
+            </div>
+            <h2>Solar Monitoring System</h2>
+            <p>Initializing solar energy tracking...</p>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">
+                    <div class="solar-icon-small">
+                        <div class="sun-rays-small"></div>
+                        <div class="sun-core-small"></div>
+                    </div>
+                    <h1>Solar Monitor</h1>
+                </div>
+                <p>Track your solar energy production</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <p class="form-subtitle">Sign in to your dashboard</p>
+                
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                    <span class="error-message" id="loginEmailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                    <span class="error-message" id="loginPasswordError"></span>
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    <span class="btn-text">Sign In</span>
+                    <div class="btn-loader" style="display: none;"></div>
+                </button>
+                
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="auth-page" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">
+                    <div class="solar-icon-small">
+                        <div class="sun-rays-small"></div>
+                        <div class="sun-core-small"></div>
+                    </div>
+                    <h1>Solar Monitor</h1>
+                </div>
+                <p>Start monitoring your solar energy</p>
+            </div>
+            
+            <form id="registerForm" class="auth-form">
+                <h2>Create Account</h2>
+                <p class="form-subtitle">Join the solar monitoring community</p>
+                
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" name="name" required>
+                    <span class="error-message" id="registerNameError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                    <span class="error-message" id="registerEmailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                    <span class="error-message" id="registerPasswordError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    <span class="btn-text">Create Account</span>
+                    <div class="btn-loader" style="display: none;"></div>
+                </button>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Sign in here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardPage" class="dashboard-page" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="solar-icon-small">
+                        <div class="sun-rays-small"></div>
+                        <div class="sun-core-small"></div>
+                    </div>
+                    <h2>Solar Monitor</h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-page="dashboard">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="monitoring">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📈</span>
+                            <span class="nav-text">Live Monitoring</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="analytics">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📉</span>
+                            <span class="nav-text">Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="history">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">📋</span>
+                            <span class="nav-text">Data History</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="alerts">
+                        <a href="#" class="nav-link">
+                            <span class="nav-icon">🚨</span>
+                            <span class="nav-text">Alerts</span>
+                            <span class="alert-badge" id="alertCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <span id="userInitial">U</span>
+                    </div>
+                    <div class="user-info">
+                        <p class="user-name" id="userName">User</p>
+                        <p class="user-email" id="userEmail">user@example.com</p>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-navbar">
+                <div class="navbar-content">
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                    <div class="navbar-actions">
+                        <div class="status-indicator">
+                            <span class="status-dot" id="systemStatus"></span>
+                            <span class="status-text" id="statusText">Online</span>
+                        </div>
+                        <div class="last-update">
+                            <span id="lastUpdate">Never</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div id="dashboardContent" class="content-section">
+                <!-- Dashboard Controls -->
+                <div class="dashboard-controls" style="display: flex; justify-content: flex-end; margin-bottom: var(--spacing-xl); gap: var(--spacing-md);">
+                    <button id="dashboardGenerateDummyData" class="btn-dummy-data">
+                        <span>Generate Data</span>
+                    </button>
+                </div>
+
+                <!-- Metric Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card voltage-card">
+                        <div class="metric-header">
+                            <h3>Voltage</h3>
+                            <span class="metric-icon">⚡</span>
+                        </div>
+                        <div class="metric-value">
+                            <span id="voltageValue">0.0</span>
+                            <span class="metric-unit">V</span>
+                        </div>
+                        <div class="metric-trend">
+                            <span class="trend-indicator" id="voltageTrend">→</span>
+                            <span class="trend-text" id="voltageTrendText">Stable</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card current-card">
+                        <div class="metric-header">
+                            <h3>Current</h3>
+                            <span class="metric-icon">🔄</span>
+                        </div>
+                        <div class="metric-value">
+                            <span id="currentValue">0.0</span>
+                            <span class="metric-unit">A</span>
+                        </div>
+                        <div class="metric-trend">
+                            <span class="trend-indicator" id="currentTrend">→</span>
+                            <span class="trend-text" id="currentTrendText">Stable</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card power-card">
+                        <div class="metric-header">
+                            <h3>Power Generated</h3>
+                            <span class="metric-icon">🔋</span>
+                        </div>
+                        <div class="metric-value">
+                            <span id="powerValue">0</span>
+                            <span class="metric-unit">W</span>
+                        </div>
+                        <div class="metric-trend">
+                            <span class="trend-indicator" id="powerTrend">→</span>
+                            <span class="trend-text" id="powerTrendText">Stable</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card battery-card">
+                        <div class="metric-header">
+                            <h3>Battery Level</h3>
+                            <span class="metric-icon">🔋</span>
+                        </div>
+                        <div class="metric-value">
+                            <span id="batteryValue">0</span>
+                            <span class="metric-unit">%</span>
+                        </div>
+                        <div class="battery-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="batteryProgress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <h4>Today's Energy</h4>
+                        <p class="stat-value" id="todayEnergy">0 kWh</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>System Efficiency</h4>
+                        <p class="stat-value" id="systemEfficiency">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Active Alerts</h4>
+                        <p class="stat-value" id="activeAlerts">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>System Temperature</h4>
+                        <p class="stat-value" id="systemTemp">0°C</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Monitoring Content -->
+            <div id="monitoringContent" class="content-section" style="display: none;">
+                <div class="monitoring-header">
+                    <h2>Real-Time Solar Monitoring</h2>
+                    <div class="monitoring-controls">
+                        <button id="pauseMonitoring" class="btn-secondary">Pause</button>
+                        <button id="refreshData" class="btn-primary">Refresh</button>
+                        <button id="generateDummyData" class="btn-dummy-data">
+                            <span>Generate Data</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="monitoring-grid">
+                    <div class="chart-container">
+                        <h3>Power Generation</h3>
+                        <canvas id="powerChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Battery Level</h3>
+                        <canvas id="batteryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="live-data-grid">
+                    <div class="live-data-card">
+                        <h4>Current Readings</h4>
+                        <div class="reading-item">
+                            <span>Voltage:</span>
+                            <span id="liveVoltage">0.0 V</span>
+                        </div>
+                        <div class="reading-item">
+                            <span>Current:</span>
+                            <span id="liveCurrent">0.0 A</span>
+                        </div>
+                        <div class="reading-item">
+                            <span>Power:</span>
+                            <span id="livePower">0 W</span>
+                        </div>
+                        <div class="reading-item">
+                            <span>Battery:</span>
+                            <span id="liveBattery">0%</span>
+                        </div>
+                        <div class="reading-item">
+                            <span>Temperature:</span>
+                            <span id="liveTemp">0°C</span>
+                        </div>
+                        <div class="reading-item">
+                            <span>Efficiency:</span>
+                            <span id="liveEfficiency">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Content -->
+            <div id="analyticsContent" class="content-section" style="display: none;">
+                <div class="analytics-header">
+                    <h2>Energy Analytics</h2>
+                    <div class="analytics-controls">
+                        <select id="analyticsPeriod">
+                            <option value="24h">Last 24 Hours</option>
+                            <option value="7d">Last 7 Days</option>
+                            <option value="30d">Last 30 Days</option>
+                        </select>
+                        <button id="analyticsGenerateDummyData" class="btn-dummy-data">
+                            <span>Generate Historical Data</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Daily Energy Generation</h3>
+                        <canvas id="dailyEnergyChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Efficiency Trends</h3>
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-summary">
+                    <div class="summary-card">
+                        <h4>Total Energy Produced</h4>
+                        <p class="summary-value" id="totalEnergy">0 kWh</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Average Power Output</h4>
+                        <p class="summary-value" id="avgPower">0 W</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Peak Power Output</h4>
+                        <p class="summary-value" id="peakPower">0 W</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>System Uptime</h4>
+                        <p class="summary-value" id="systemUptime">0%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data History Content -->
+            <div id="historyContent" class="content-section" style="display: none;">
+                <div class="history-header">
+                    <h2>Data History</h2>
+                    <div class="history-controls">
+                        <button id="historyGenerateDummyData" class="btn-dummy-data">
+                            <span>Generate Data</span>
+                        </button>
+                        <input type="date" id="historyStartDate">
+                        <input type="date" id="historyEndDate">
+                        <button id="filterHistory" class="btn-primary">Filter</button>
+                        <button id="exportData" class="btn-secondary">Export CSV</button>
+                    </div>
+                </div>
+
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Voltage (V)</th>
+                                <th>Current (A)</th>
+                                <th>Power (W)</th>
+                                <th>Battery (%)</th>
+                                <th>Temperature (°C)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                    <div class="pagination" id="historyPagination">
+                        <!-- Pagination will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts Content -->
+            <div id="alertsContent" class="content-section" style="display: none;">
+                <div class="alerts-header">
+                    <h2>System Alerts</h2>
+                    <div class="alerts-controls">
+                        <select id="alertFilter">
+                            <option value="all">All Alerts</option>
+                            <option value="active">Active Only</option>
+                            <option value="high">High Severity</option>
+                            <option value="medium">Medium Severity</option>
+                            <option value="low">Low Severity</option>
+                        </select>
+                        <button id="acknowledgeAll" class="btn-secondary">Acknowledge All</button>
+                    </div>
+                </div>
+
+                <div class="alerts-container" id="alertsContainer">
+                    <!-- Alerts will be populated here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/monitoring.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
